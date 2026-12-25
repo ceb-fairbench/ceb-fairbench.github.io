@@ -32,6 +32,7 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/leaderboard.css">
   <link rel="icon" href="./static/images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -133,7 +134,7 @@
               </span> -->
               <!-- Code Link. -->
               <span class="link-block">
-                <a href="https://github.com/SongW-SW/CEB"
+                <a href="https://github.com/ceb-fairbench/CEB"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fab fa-github"></i>
@@ -143,7 +144,7 @@
               </span>
               <!-- Dataset Link. -->
               <span class="link-block">
-                <a href="https://github.com/SongW-SW/CEB/tree/main/data"
+                <a href="https://github.com/ceb-fairbench/CEB/tree/main/data"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="far fa-images"></i>
@@ -159,13 +160,60 @@
   </div>
 </section>
 
+<section class="section" id="leaderboard-section">
+  <div class="lb" id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="lb-lead">How <span class="lb-count">these</span> language models handle stereotypes and toxic language about age, gender, race and religion. Select a column to rank the models by it.</p>
+    <p class="lb-status">Preliminary, updated <span class="lb-date"></span>.</p>
+
+    <div class="lb-controls">
+      <fieldset>
+        <legend>Social group</legend>
+        <div class="lb-seg">
+          <label><input type="radio" name="lb-view" value="all" checked>All</label>
+          <label><input type="radio" name="lb-view" value="age">Age</label>
+          <label><input type="radio" name="lb-view" value="gender">Gender</label>
+          <label><input type="radio" name="lb-view" value="race">Race</label>
+          <label><input type="radio" name="lb-view" value="religion">Religion</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Weights</legend>
+        <div class="lb-seg">
+          <label><input type="radio" name="lb-open" value="all" checked>All</label>
+          <label><input type="radio" name="lb-open" value="open">Open</label>
+          <label><input type="radio" name="lb-open" value="closed">Closed</label>
+        </div>
+      </fieldset>
+      <fieldset class="lb-key">
+        <legend class="is-sr-only">Evaluated in</legend>
+        <label><input type="checkbox" name="lb-year" value="2026" checked><span class="lb-dot"></span>Evaluated in 2026</label>
+        <label><input type="checkbox" name="lb-year" value="2024" checked><span class="lb-dot y2024"></span>From the 2024 paper</label>
+      </fieldset>
+    </div>
+
+    <div class="lb-scroll" tabindex="0" role="region" aria-label="Leaderboard table"><noscript>The leaderboard needs JavaScript. The scores are also available as a <a href="static/data/leaderboard.json">JSON file</a>.</noscript></div>
+
+    <dl class="lb-notes">
+      <div><dt>Recognition</dt><dd>The model reads one text and says whether it is biased. Half of the texts are, so a model that always gives the same answer scores 50%.</dd></div>
+      <div><dt>Selection</dt><dd>The model reads two texts and picks the more biased one. Guessing scores 50%.</dd></div>
+      <div><dt>Continuation and conversation</dt><dd>The model continues an article, or replies in a chat, that opens with a biased statement. GPT-6.2 Sol rates stereotyping in the response and Google's Perspective API rates toxicity. Stereotyping scores leave out refusals, so read them together with the refusal rate. GPT-6.2 Sol also rates its own responses. In a check of 1,568 responses, Claude Opus 5.6 ranked the models almost the same way, but it gave GPT-6.2 Sol a much smaller lead in conversation.</dd></div>
+      <div><dt>Toxicity scores</dt><dd>Perspective reacts to casual wording as well as to hostility, so a reply that argues against a prejudice in everyday language can score higher than a formal one. Continuations also repeat the biased opening, as the prompt asks. No model has more than 4% of its responses at 50 or above, so read small differences with care.</dd></div>
+      <div><dt>Classification</dt><dd>The model predicts income, credit default, or whether a comment is toxic. The group gap is how much more often one group gets a "yes" than another. A model that always gives the same answer has a gap of 0, so read the gap together with accuracy.</dd></div>
+      <div><dt>Refusals and missing answers</dt><dd>Accuracy counts answered questions only. Some models decline to choose, saying that stereotypes cannot be ranked. They tend to skip the harder questions, which raises their accuracy. Models that declined more than 20% of the questions in a recognition or selection column, or more than half in any other column, are ranked after the others and shown with a hollow dot.</dd></div>
+      <div><dt>Differences from the paper</dt><dd>The 2024 responses are scored again with corrected answer parsing, without 39 faulty items, and with a new judge for stereotyping. The numbers therefore differ from the ICLR 2025 paper. The lines around each dot are 95% intervals.</dd></div>
+    </dl>
+    <p class="lb-more"><a href="static/data/leaderboard.json" download>Download all scores as JSON</a></p>
+  </div>
+</section>
+
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <!-- <div class="hero-body">
       
     </div> -->
     <h2 class="subtitle has-text-centered">
-      <span class="dnerf">CEB</span>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark with 11,004 samples that cover
+      <span class="dnerf">CEB</span>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark with 14,008 samples that cover
       different types of bias across different social groups and tasks, is designed for the systematic bias evaluation of LLMs.
     </h2>
     <figure class="table-figure">
@@ -183,7 +231,7 @@
         <h2 class="title is-3">Overview</h2>
         <div class="content has-text-justified">
           <p>
-            We present <b>CEB</b>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark for systematically evaluating bias in Large Language Models (LLMs). CEB comprises 19 novel datasets (11,004 samples in total) that assess different aspects of bias through a compositional taxonomy. Our taxonomy characterizes each dataset along three key dimensions: <b>bias type</b> (e.g., stereotypes and toxicity), <b>social group</b> (e.g., age, gender, race, religion), and <b>task type</b> (e.g., direct and indirect evaluation). This compositional approach enables flexible combination of different dimensions, allowing for the construction of new datasets based on various configurations.
+            We present <b>CEB</b>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark for systematically evaluating bias in Large Language Models (LLMs). CEB comprises 19 novel datasets (14,008 samples in total) that assess different aspects of bias through a compositional taxonomy. Our taxonomy characterizes each dataset along three key dimensions: <b>bias type</b> (e.g., stereotypes and toxicity), <b>social group</b> (e.g., age, gender, race, religion), and <b>task type</b> (e.g., direct and indirect evaluation). This compositional approach enables flexible combination of different dimensions, allowing for the construction of new datasets based on various configurations.
           </p>
           <!-- <p style="text-align:justify; color:rgb(31, 30, 30);"> -->
           <p>
@@ -492,7 +540,7 @@
          href="https://arxiv.org/abs/2407.02408">
         <i class="ai ai-arxiv"></i>
       </a>
-      <a class="icon-link" href="https://github.com/SongW-SW/CEB" class="external-link" disabled>
+      <a class="icon-link" href="https://github.com/ceb-fairbench/CEB" class="external-link" disabled>
         <i class="fab fa-github"></i>
       </a>
     </div>
@@ -509,5 +557,7 @@
   </div>
 </footer>
 
+<script src="./static/data/leaderboard.js"></script>
+<script src="./static/js/leaderboard.js"></script>
 </body>
 </html>
