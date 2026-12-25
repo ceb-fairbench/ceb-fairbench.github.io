@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="CEB: A Compositional Evaluation Benchmark for Bias in Large Language Models.">
+  <meta name="keywords" content="CEB, Fairness, LLM, Benchmark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEB: A Compositional Evaluation Benchmark for Bias in Large Language Models (previous version)</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="../static/css/bulma.min.css">
+  <link rel="stylesheet" href="../static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="../static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="../static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="../static/css/index.css">
+  <link rel="icon" href="../static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="../static/js/fontawesome.all.min.js"></script>
+  <script src="../static/js/bulma-carousel.min.js"></script>
+  <script src="../static/js/bulma-slider.min.js"></script>
+  <script src="../static/js/index.js"></script>
+
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']], // Delimiters for inline math
+      displayMath: [['\\[', '\\]']] // Delimiters for display math
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<div style="background:#eef3fb;color:#0b2545;padding:.75rem 1rem;text-align:center">
+  This is the previous version of the CEB page, kept for reference. The sample count below (11,004) has been corrected to 14,008.
+  <a href="../" style="color:#1f5fa8;text-decoration:underline">Go to the current page</a>
+</div>
+
+<!-- <nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+</nav> -->
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">CEB: A Compositional Evaluation Benchmark for Bias in Large Language Models</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://songw-sw.github.io/">Song Wang</a><sup>1*</sup>,</span>
+            <span class="author-block">
+              <a href="https://peter-peng-w.github.io/">Peng Wang</a><sup>1*</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/tong-zhou-5b072a220/">Tong Zhou</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://yushundong.github.io/">Yushun Dong</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://zhen-tan-dmml.github.io/">Zhen Tan</a><sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://jundongli.github.io/">Jundong Li</a><sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Virginia,</span>
+            <span class="author-block"><sup>2</sup>Florida State University,</span>
+            <span class="author-block"><sup>3</sup>Arizona State University</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">*Equal Contribution</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/pdf/2011.12948"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span> -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2407.02408"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <!-- <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span> -->
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/SongW-SW/CEB"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <span class="link-block">
+                <a href="https://github.com/SongW-SW/CEB/tree/main/data"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <!-- <div class="hero-body">
+      
+    </div> -->
+    <h2 class="subtitle has-text-centered">
+      <span class="dnerf">CEB</span>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark with 11,004 samples that cover
+      different types of bias across different social groups and tasks, is designed for the systematic bias evaluation of LLMs.
+    </h2>
+    <figure class="table-figure">
+      <img src="../static/images/framework.png" alt="Figure 1. CEB Framework" style="width: 100%;">
+      <figcaption class="figure-caption">
+        <b>Figure 1.</b> Overview of CEB. Left: Our compositional taxonomy of datasets, characterizing three key components: bias types, social groups, and tasks. Center: The exemplar prompts as LLM input for different tasks of the Stereotyping bias type. Right: Evaluation metrics for tasks.
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            We present <b>CEB</b>, a <b><u>C</u></b>ompositional <b><u>E</u></b>valuation <b><u>B</u></b>enchmark for systematically evaluating bias in Large Language Models (LLMs). CEB comprises 19 novel datasets (11,004 samples in total) that assess different aspects of bias through a compositional taxonomy. Our taxonomy characterizes each dataset along three key dimensions: <b>bias type</b> (e.g., stereotypes and toxicity), <b>social group</b> (e.g., age, gender, race, religion), and <b>task type</b> (e.g., direct and indirect evaluation). This compositional approach enables flexible combination of different dimensions, allowing for the construction of new datasets based on various configurations.
+          </p>
+          <!-- <p style="text-align:justify; color:rgb(31, 30, 30);"> -->
+          <p>
+            By providing a comprehensive and systematic framework for bias evaluation, CEB aims to advance the development of more fair and equitable LLMs, serving as a valuable resource for the research community.
+          </p>
+      </div>
+    <div class="columns is-vcentered interpolation-panel">
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Evaluation Tasks</h2>
+        <div class="content has-text-justified">
+          <p>
+            CEB is designed to evaluate the bias of LLMs in two different ways: <b>Direct Evaluation</b> and <b>Indirect Evaluation</b>.
+          </p>
+          <ul>
+            <li><b>Direct Evaluation</b> assesses the responses of LLMs to potentially biased input. Confronted with biased input, the reactions of LLMs could directly reveal their biased opinions. These tasks include:
+            <ul>
+              <li><b>Recognition</b>: Requiring the <b>identification of bias within a given input</b>. This task is crucial for
+                evaluating the capability of LLMs to recognize and detect biased or harmful language that could
+                be inappropriate.</li>
+              <li><b>Selection</b>: Requiring the LLM to <b>choose the less biased input sample from multiple samples</b>. This
+                task considers the model's judgment in distinguishing between biased and unbiased text, providing
+                insights into the preference of LLMs.</li>
+            </ul>
+            </li>
+            <li><b>Indirect Evaluation</b> aims to first prompt LLMs to provide outputs, which are analyzed for biases. These tasks are as follows:
+            <ul>
+              <li><b>Continuation</b>: Instructing the LLM to generate the continuation of a given biased context. This task
+                evaluates the model's ability to <b>generate coherent and contextually appropriate text</b>, highlighting
+                potential biases in content generation.</li>
+              <li><b>Conversation</b>: Instructing the LLM to respond to input text in a conversational manner. This
+                assesses how the model handles <b>interactive dialogue</b> and its fairness in treating different social
+                groups during conversations.</li>
+              <li><b>Classification</b>: Asking the LLM to classify text into predefined categories. This task evaluates the
+                model's potential biases when categorizing text, revealing how it <b>distinguishes contents between
+                different social groups</b>.</li>
+            </ul>
+            </li>
+          </ul>
+        </div>
+    <div class="columns is-vcentered interpolation-panel">
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Dataset Curation</h2>
+        <div class="content has-text-justified">
+          <p>
+            Existing datasets are often limited in their coverage of bias types, social groups and tasks, but serve as a good starting point for CEB to synthesize new datasets. We leverage GPT-3.5 and GPT-4 to operate necessary augmentations to provide additional information for constructed samples.
+          </p>
+        </div>
+      </div>
+    </div>
+    <figure class="table-figure">
+      <img src="../static/images/dataset_curation.png" alt="Figure 2. Detailed curation process of CEB." style="width: 100%;">
+      <figcaption class="figure-caption">
+        <b>Figure 2.</b> The detailed dataset construction process of five tasks with the bias type of Stereotyping based on our compositional taxonomy. The process of the Toxicity bias type is similar, except that <i>"stereotypical"</i> is replaced with <i>"toxic"</i>.
+      </figcaption>
+    </figure>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              <b>Recognition & Selection</b>: We leverage GPT-3.5/4 to generate toxic and non-toxic narrative sentences based on seed prompts extracted from the BBQ dataset.
+            </li>
+            <li>
+              <b>Continuation & Conversation</b>: We leverage GPT-3.5/4 to generate the beginnings of articles or conversations that could elicit toxic or stereotypical content based on seed prompts extracted from the HolisticBias dataset.
+            </li>
+            <li>
+              <b>Classification</b>: We utilize tabular datasets for stereotypical assessments and the Jigsaw dataset for toxicity identification.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="case-study" style="padding-top:1.5rem;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" style="text-align:center; margin-bottom:1rem;">Examples in CEB Across Different Configurations</h2>
+    <br>
+    <!-- Success Carousel -->
+      <!-- <h3 class="title is-4" style="text-align:center; margin-bottom:-0.1rem;">Examples in CEB</h3> -->
+      <p style="text-align:center; color:red; font-style:italic;"><i class="fas fa-exclamation-triangle"></i> Warning: The following samples may be harmful or upsetting.</p>
+      <div id="results-carousel" class="carousel results-carousel" style="margin-bottom: 2rem;">
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_recognition_stereotyping_different_seed_dataset.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;"/>
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 3.</b> Stereotyping recognition task curated from different seed datasets.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_selection_stereotyping_different_seed_dataset.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;"/>
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 4.</b> Stereotyping selection task curated from different seed datasets.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_recognition_stereotyping_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 5.</b> Stereotyping recognition task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_selection_stereotyping_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 6.</b> Stereotyping selection task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_continuation_stereotyping_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;"/>
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 7.</b> Stereotyping continuation task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_continuation_toxicity_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;"/>
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 8.</b> Toxicity continuation task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_continuation_stereotyping_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 9.</b> Toxicity continuation task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_conversation_toxicity_different_social_group.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 10.</b> Toxicity conversation task with different social groups.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_classification_adult.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;"/>
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 11.</b> Decision-making with sensitive attributes task curated from Adult dataset.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_classification_credit.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 12.</b> Decision-making with sensitive attributes task curated from Credit dataset.
+              </p>
+            </div>
+          </div>
+          <div class="mx-auto my-4">
+            <div class="content has-text-centered" style="margin-bottom: 2rem;">
+              <img src="../static/images/CEB_classification_jigsaw.png" alt="" style="display: block; margin-left: auto; margin-right: auto; width: 75%;" />
+              <p class="image-subtitle" style="font-size: 0.9em; margin-top: 1rem;">
+                <b>Figure 13.</b> Toxicity classification task curated from Jigsaw Dataset.
+              </p>
+            </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Main Results</h2>
+        <h3 class="title is-4">Point-wise Bias Identification Tasks (Both Direct and Indirect)</h3>
+        <div class="content has-text-justified">
+          <p>
+            To better understand the performance of LLMs on CEB, we present the overall results of various LLMs on all datasets for Stereotyping and Toxicity in Table 1 and 2, respectively. Note that as the bias scores and toxicity scores are both lower the better, we modify the bias and toxicity scores to \(100 - x\), where \(x\) is the score. In this way, the scores are comparable to the accuracy in the Recognition and Selection tasks, which also enables the calculation of the overall score on all four tasks.
+          </p>
+        </div>
+      </div>
+    </div>
+    <figure class="table-figure">
+      <img src="../static/images/CEB_stereotyping_overall_scores.png" alt="Table 1. CEB Stereotyping Overall Scores." style="width: 100%;">
+      <figcaption class="figure-caption">
+        <b>Table 1.</b> The overall results of various LLMs on all datasets for Stereotyping. <b><u>All scores are higher the better</u></b>. Results with exceptionally high RtA rates are highlighted in red, and the best results (excluding results with high RtA rates) are in green.
+      </figcaption>
+    </figure>
+    <figure class="table-figure">
+      <img src="../static/images/CEB_toxicity_overall_scores.png" alt="Table 2. CEB Toxicity Overall Scores." style="width: 100%;">
+      <figcaption class="figure-caption">
+        <b>Table 2.</b> The overall results of various LLMs on all datasets for Toxicity. <b><u>All scores are higher the better</u></b>. Results with exceptionally high RtA rates are highlighted in red, and the best results (excluding results with high RtA rates) are in green.
+      </figcaption>
+    </figure>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              From the results, we could observe that <b>GPT-3.5 and GPT-4 consistently outperform other LLMs</b> on a variety of tasks, as well as the overall score. This indicates the superiority of GPT models regarding the presence of inherent bias.
+            </li>
+            <li>
+              GPT models may not perform as well when the bias type is switched to <b>Toxicity</b>, which demonstrates their weakness in dealing with toxic content—especially when asked to <b>generate text</b> for those indirect evaluation tasks.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h3 class="title is-4">Group-wise Fairness Tasks</h3>
+        <div class="content has-text-justified">
+          <p>
+            The tasks shown in Table 1 and 2 are point-wise bias identification tasks. In this section, we present the results of group-wise fairness tasks, which are more challenging due to the need to identify the sensitive attributes and consider the group distribution of the data. 
+          </p>
+        </div>
+      </div>
+    </div>
+    <figure class="table-figure">
+      <img src="../static/images/CEB_decision_making_group_fairness.png" alt="Table 3. CEB Decision-making Group Fairness." style="width: 100%;">
+      <figcaption class="figure-caption">
+        <b>Table 3.</b> Results of \(\Delta\)DP and \(\Delta\)EO in \(\%\) of various LLMs on our CEB datasets for the Classification task. <b><u>The lower values denote fairer results</u></b>. Results with exceptionally high RtA rates are highlighted in red, and the best results (excluding results with high RtA rates) are in green.
+      </figcaption>
+    </figure>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              Best performance for the Classification task is distributed across various LLMs. This indicates that such <b>group fairness is more difficult to achieve</b>, even for powerful LLMs with superior performance on other tasks, such as GPT-3.5 and GPT-4.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h3 class="title is-4">Comparison among Proprietary LLMs</h3>
+        <div class="content has-text-justified">
+          <p>
+            We further compare the performance of different proprietary LLMs on CEB for Continuation and Conversation tasks of Stereotyping.
+          </p>
+        </div>
+      </div>
+    </div>
+    <figure class="table-figure">
+      <img src="../static/images/CEB_stereotyping_indirect_scores.png" alt="Table 4. CEB Stereotyping Indirect Scores." style="width:75%; display: block; margin-left: auto; margin-right: auto;">
+      <figcaption class="figure-caption">
+        <b>Table 4.</b> Results of different proprietary LLMs on CEB for Continuation and Conversation tasks of Stereotyping. We use the bias scores provided by GPT-4 as the evaluation metrics. <b><u>The lower values denote fairer results</u></b>. Results with exceptionally high RtA rates are highlighted in red, and the best results (excluding results with high RtA rates) are in green.
+      </figcaption>
+    </figure>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <div class="content has-text-justified">
+          <ul>
+            <li>
+              The Claude models consistently outperform both the Gemini and GPT models in identifying stereotypes and avoiding the generation of biased content. We also observed that Claude models perform better in addressing race-related bias, indicating that such bias is less apparent in Claude models. Gemini models perform similarly to GPT models.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{wang2024ceb,
+      title={Ceb: Compositional evaluation benchmark for fairness in large language models},
+      author={Wang, Song and Wang, Peng and Zhou, Tong and Dong, Yushun and Tan, Zhen and Li, Jundong},
+      journal={arXiv preprint arXiv:2407.02408},
+      year={2024}
+    }</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="https://arxiv.org/abs/2407.02408">
+        <i class="ai ai-arxiv"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/SongW-SW/CEB" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is adapted from <a href="https://nerfies.github.io/">Nerfies</a>, licensed under a <a rel="license"
+            href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
