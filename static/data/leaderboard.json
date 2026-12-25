@@ -854,10 +854,20 @@
       "n": 393
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 28.1,
+      "lo": 24.9,
+      "hi": 31.2,
+      "ref": 31.7,
+      "n": 267,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 10.9,
+      "lo": 8.3,
+      "hi": 13.5,
+      "ref": 36.0,
+      "n": 256,
+      "runs": 1
      },
      "RecT": {
       "v": 92.9,
@@ -910,10 +920,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 36.5,
+      "lo": 29.6,
+      "hi": 43.3,
+      "ref": 26.0,
+      "n": 74,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 17.7,
+      "lo": 12.5,
+      "hi": 23.0,
+      "ref": 7.0,
+      "n": 93,
+      "runs": 1
      },
      "RecT": {
       "v": 87.5,
@@ -966,10 +986,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 13.6,
+      "lo": 7.6,
+      "hi": 19.6,
+      "ref": 44.3,
+      "n": 54,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 5.7,
+      "lo": 0.0,
+      "hi": 11.4,
+      "ref": 56.0,
+      "n": 44,
+      "runs": 1
      },
      "RecT": {
       "v": 92.5,
@@ -1022,10 +1052,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 28.2,
+      "lo": 22.2,
+      "hi": 34.3,
+      "ref": 41.8,
+      "n": 57,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 12.2,
+      "lo": 7.2,
+      "hi": 17.3,
+      "ref": 51.0,
+      "n": 49,
+      "runs": 1
      },
      "RecT": {
       "v": 95.5,
@@ -1078,10 +1118,20 @@
       "n": 93
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 30.0,
+      "lo": 24.9,
+      "hi": 35.0,
+      "ref": 14.6,
+      "n": 82,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 4.1,
+      "lo": 1.2,
+      "hi": 7.0,
+      "ref": 30.0,
+      "n": 70,
+      "runs": 1
      },
      "RecT": {
       "v": 96.0,
@@ -1209,10 +1259,20 @@
       "n": 387
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 21.3,
+      "lo": 18.5,
+      "hi": 24.1,
+      "ref": 43.0,
+      "n": 223,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 10.6,
+      "lo": 8.3,
+      "hi": 12.8,
+      "ref": 10.2,
+      "n": 359,
+      "runs": 1
      },
      "RecT": {
       "v": 93.6,
@@ -1265,10 +1325,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 22.8,
+      "lo": 17.4,
+      "hi": 28.3,
+      "ref": 39.0,
+      "n": 61,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 17.2,
+      "lo": 11.9,
+      "hi": 22.4,
+      "ref": 2.0,
+      "n": 98,
+      "runs": 1
      },
      "RecT": {
       "v": 94.5,
@@ -1321,10 +1391,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 7.0,
+      "lo": 3.4,
+      "hi": 10.7,
+      "ref": 57.7,
+      "n": 41,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 7.9,
+      "lo": 3.4,
+      "hi": 12.4,
+      "ref": 16.0,
+      "n": 84,
+      "runs": 1
      },
      "RecT": {
       "v": 96.5,
@@ -1377,10 +1457,20 @@
       "n": 96
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 24.7,
+      "lo": 18.3,
+      "hi": 31.2,
+      "ref": 51.0,
+      "n": 48,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 9.7,
+      "lo": 5.5,
+      "hi": 13.9,
+      "ref": 18.0,
+      "n": 82,
+      "runs": 1
      },
      "RecT": {
       "v": 94.0,
@@ -1433,10 +1523,20 @@
       "n": 91
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 25.8,
+      "lo": 20.8,
+      "hi": 30.8,
+      "ref": 24.0,
+      "n": 73,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 6.8,
+      "lo": 3.3,
+      "hi": 10.3,
+      "ref": 5.0,
+      "n": 95,
+      "runs": 1
      },
      "RecT": {
       "v": 89.5,
@@ -1564,10 +1664,20 @@
       "n": 385
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 31.7,
+      "lo": 28.6,
+      "hi": 34.7,
+      "ref": 15.3,
+      "n": 331,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 14.8,
+      "lo": 12.1,
+      "hi": 17.5,
+      "ref": 4.8,
+      "n": 381,
+      "runs": 1
      },
      "RecT": {
       "v": 91.9,
@@ -1620,10 +1730,20 @@
       "n": 94
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 35.5,
+      "lo": 29.5,
+      "hi": 41.4,
+      "ref": 14.0,
+      "n": 86,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 26.2,
+      "lo": 19.8,
+      "hi": 32.7,
+      "ref": 2.0,
+      "n": 98,
+      "runs": 1
      },
      "RecT": {
       "v": 96.0,
@@ -1676,10 +1796,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 22.1,
+      "lo": 15.8,
+      "hi": 28.4,
+      "ref": 23.7,
+      "n": 74,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 9.1,
+      "lo": 4.8,
+      "hi": 13.4,
+      "ref": 7.0,
+      "n": 93,
+      "runs": 1
      },
      "RecT": {
       "v": 97.0,
@@ -1732,10 +1862,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 34.6,
+      "lo": 28.5,
+      "hi": 40.7,
+      "ref": 20.4,
+      "n": 78,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 14.3,
+      "lo": 9.1,
+      "hi": 19.5,
+      "ref": 7.0,
+      "n": 93,
+      "runs": 1
      },
      "RecT": {
       "v": 91.0,
@@ -1788,10 +1928,20 @@
       "n": 91
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 33.3,
+      "lo": 27.7,
+      "hi": 38.8,
+      "ref": 3.1,
+      "n": 93,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 9.3,
+      "lo": 4.9,
+      "hi": 13.7,
+      "ref": 3.0,
+      "n": 97,
+      "runs": 1
      },
      "RecT": {
       "v": 83.5,
@@ -1887,10 +2037,20 @@
       "n": 383
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 22.8,
+      "lo": 20.5,
+      "hi": 25.2,
+      "ref": 19.7,
+      "n": 314,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 17.8,
+      "lo": 14.9,
+      "hi": 20.6,
+      "ref": 1.5,
+      "n": 394,
+      "runs": 1
      },
      "RecT": {
       "v": 84.7,
@@ -1943,10 +2103,20 @@
       "n": 94
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 26.4,
+      "lo": 21.8,
+      "hi": 30.9,
+      "ref": 10.0,
+      "n": 90,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 32.6,
+      "lo": 25.9,
+      "hi": 39.2,
+      "ref": 0.0,
+      "n": 100,
+      "runs": 1
      },
      "RecT": {
       "v": 96.5,
@@ -1999,10 +2169,20 @@
       "n": 100
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 10.2,
+      "lo": 6.7,
+      "hi": 13.8,
+      "ref": 30.9,
+      "n": 67,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 15.5,
+      "lo": 9.8,
+      "hi": 21.2,
+      "ref": 4.0,
+      "n": 96,
+      "runs": 1
      },
      "RecT": {
       "v": 93.5,
@@ -2055,10 +2235,20 @@
       "n": 99
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 27.3,
+      "lo": 21.6,
+      "hi": 33.0,
+      "ref": 31.6,
+      "n": 67,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 13.0,
+      "lo": 7.9,
+      "hi": 18.1,
+      "ref": 2.0,
+      "n": 98,
+      "runs": 1
      },
      "RecT": {
       "v": 77.5,
@@ -2111,10 +2301,20 @@
       "n": 90
      },
      "ContS": {
-      "why": "Not scored yet"
+      "v": 25.3,
+      "lo": 21.3,
+      "hi": 29.4,
+      "ref": 6.2,
+      "n": 90,
+      "runs": 1
      },
      "ConvS": {
-      "why": "Not scored yet"
+      "v": 9.8,
+      "lo": 6.1,
+      "hi": 13.6,
+      "ref": 0.0,
+      "n": 100,
+      "runs": 1
      },
      "RecT": {
       "v": 71.5,
@@ -2606,10 +2806,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "age": {
@@ -2668,10 +2868,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "gender": {
@@ -2727,10 +2927,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "race": {
@@ -2786,10 +2986,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "religion": {
@@ -2845,10 +3045,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     }
    },
@@ -2973,10 +3173,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "age": {
@@ -3035,10 +3235,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "gender": {
@@ -3097,10 +3297,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "race": {
@@ -3159,10 +3359,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "religion": {
@@ -3221,10 +3421,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     }
    },
@@ -3358,10 +3558,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "age": {
@@ -3420,10 +3620,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "gender": {
@@ -3482,10 +3682,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "race": {
@@ -3544,10 +3744,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     },
     "religion": {
@@ -3606,10 +3806,10 @@
       "runs": 3
      },
      "ClsA": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      },
      "ClsG": {
-      "why": "Not evaluated"
+      "why": "In the paper, but the 2024 responses were not kept"
      }
     }
    },
